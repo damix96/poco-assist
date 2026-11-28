@@ -1,0 +1,9 @@
+mcp==2.3.0
+uvicorn==0.54.0
+requests==2.34.2
+pocketsphinx==5.1.1
+vosk==0.3.45
+piper-tts==1.8.0
+sherpa-onnx==2.0.2
+sherpa-onnx-core==2.0.2
+httpx==0.28.1

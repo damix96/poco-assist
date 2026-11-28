@@ -1,0 +1,19 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "home": {
+      "type": "local",
+      "command": ["/usr/bin/env", "PYTHONPATH=@PROJECT@/deps", "/usr/bin/python3", "@PROJECT@/home.py"],
+      "enabled": true,
+      "timeout": 20000
+    }
+  },
+  "permission": { "home_*": "allow" },
+  "agent": {
+    "poco-preview": {
+      "description": "Первая голосовая реплика до действий",
+      "mode": "primary",
+      "permission": { "*": "deny" }
+    }
+  }
+}

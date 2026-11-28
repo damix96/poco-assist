@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Poco Assist
+Comment=Микрофон, распознавание и озвучивание
+Icon=audio-input-microphone
+Exec=/usr/bin/python3 "@PROJECT@/control.py"
+Terminal=false
+Categories=Utility;

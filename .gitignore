@@ -1,0 +1,23 @@
+# Runtime state, secrets & certificates
+.private/
+state/
+workspace/
+.env
+AGENTS.md
+*.pem
+*.key
+*.db
+*.sqlite
+*.sqlite3
+*.log
+
+# Downloaded models, binaries & local deps
+assets/
+bin/
+deps/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/

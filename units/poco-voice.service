@@ -1,0 +1,20 @@
+[Unit]
+Description=POCO wake word and speech
+After=poco-assist.service pipewire-pulse.service
+Wants=poco-assist.service
+
+[Service]
+WorkingDirectory=%h/poco-assist
+EnvironmentFile=%h/poco-assist/state/service.env
+Environment=PYTHONPATH=%h/poco-assist/deps
+Environment=OPENBLAS_NUM_THREADS=1
+ExecStartPre=/usr/bin/python3 f1_audio.py
+ExecStart=/usr/bin/python3 voice.py
+ExecStopPost=/usr/bin/python3 f1_audio.py restore
+ExecStopPost=/usr/bin/python3 status.py
+Restart=on-failure
+RestartSec=5
+UMask=0077
+
+[Install]
+WantedBy=default.target

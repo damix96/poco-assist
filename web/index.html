@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#151d23"><title>Poco Assist</title>
+<style>
+:root{color-scheme:dark;font:18px/1.45 "Segoe UI",system-ui,sans-serif;background:#151d23;color:#f4f7f8}
+main{max-width:32rem;margin:auto;padding:8vh 1rem}h1{font-weight:600;letter-spacing:-.045em}
+button,input{font:inherit;border-radius:.7rem;padding:.8rem;border:1px solid #62747f}button{cursor:pointer}
+#talk{min-height:48px;background:#99e6cf;color:#10211d;font-weight:650;padding:.65rem 1.4rem;touch-action:manipulation}#talk:active{background:#c6f6e7}
+section{border-block-start:1px solid #3c4d54;padding:1rem 0}h2{font-size:.95rem;color:#b2c5cc;font-weight:500;margin:.25rem 0}meter{width:100%;height:1rem}main{padding-top:max(1rem,env(safe-area-inset-top))}
+button:disabled{opacity:.6}input{max-width:100%;box-sizing:border-box}summary{cursor:pointer}
+details{margin-top:2rem}p,output{white-space:pre-wrap;overflow-wrap:anywhere}#status{color:#a8cac3}label{display:block;margin:.8rem 0}
+</style>
+<main><h1>Poco Assist</h1><section><h2>Микрофон этого устройства</h2><p id="status" role="status">Готов к записи</p>
+<meter id="volume" aria-label="Уровень микрофона" min="0" max="1" value="0"></meter><p><button id="talk" type="button">Говорить</button> <button id="stop" type="button" hidden>Прервать</button></p></section>
+<section><h2>Распознано</h2><p id="heard">—</p><h2>Ответ ассистента</h2><output id="answer" aria-live="polite">—</output></section>
+<p id="login" hidden><a href="/ha/login">Войти через Home Assistant</a></p>
+<details id="settings"><summary>Настройки</summary>
+<label><input type="checkbox" id="aloud" checked> Озвучивать ответ здесь</label>
+</details></main>
+<script src="/client.js" defer></script></html>

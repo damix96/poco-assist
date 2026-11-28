@@ -1,0 +1,13 @@
+[Unit]
+Description=OpenCode for POCO Assist
+
+[Service]
+WorkingDirectory=%h/poco-assist/workspace
+EnvironmentFile=%h/poco-assist/state/service.env
+ExecStart=%h/poco-assist/bin/opencode serve --hostname 127.0.0.1 --port 4173
+Restart=on-failure
+RestartSec=4
+UMask=0077
+
+[Install]
+WantedBy=default.target

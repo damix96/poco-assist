@@ -1,0 +1,15 @@
+[Unit]
+Description=POCO Assist HTTP and MCP
+
+[Service]
+WorkingDirectory=%h/poco-assist
+EnvironmentFile=%h/poco-assist/state/service.env
+Environment=PYTHONPATH=%h/poco-assist/deps
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/usr/bin/python3 -m uvicorn assistant:app --host ${POCO_HOST} --port 8140 --ssl-certfile state/cert.pem --ssl-keyfile state/key.pem --no-access-log
+Restart=on-failure
+RestartSec=4
+UMask=0077
+
+[Install]
+WantedBy=default.target
