@@ -249,6 +249,7 @@ class Listener:
     def __init__(self, russian=None):
         self.russian = russian
         self.vad = Vad(mode=2, sample_rate=RATE, frame_length=0.03)
+        self.wake_vad = Vad(mode=3, sample_rate=RATE, frame_length=0.03)
 
     def phrase_detector(self):
         from vosk import KaldiRecognizer
@@ -292,6 +293,7 @@ class Listener:
         phrase_frames = 0
         in_speech = False
         hangover = 0
+        speech_streak = 0
         while True:
             frame = stream.read(FRAME)
             if len(frame) != FRAME:
@@ -299,12 +301,16 @@ class Listener:
             history.append(frame)
             if phrase is None:
                 continue
-            speaking = self.vad.is_speech(frame)
+            speaking = self.wake_vad.is_speech(frame)
             if speaking:
-                hangover = 35  # ~1.05 s tail after speech stops
-            elif hangover > 0:
-                hangover -= 1
+                speech_streak += 1
+                if in_speech or speech_streak >= 2:
+                    hangover = 30  # ~0.9 s tail after speech stops
             else:
+                speech_streak = 0
+                if hangover > 0:
+                    hangover -= 1
+            if hangover == 0:
                 if in_speech:
                     # Flush any final utterance from the speech burst, then reset detector
                     final_res = json.loads(phrase.FinalResult())
