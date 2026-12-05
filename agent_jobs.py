@@ -47,7 +47,7 @@ def schedule(directory, job, delay):
             "systemd-run", "--user", "--collect", "--quiet", "--unit", alarm,
             "--on-active", f"{delay}s", "--timer-property=AccuracySec=100ms",
             "--property=KillMode=control-group", "--property=TimeoutStopSec=3s",
-            "--property=UMask=0077", "--property=RuntimeMaxSec=330",
+            "--property=UMask=0077", "--property=RuntimeMaxSec=1800",
             "--property=EnvironmentFile=" + str(ROOT / "state/service.env"),
             "--working-directory", str(ROOT / "workspace"), sys.executable,
             str(Path(__file__).resolve()), "tick", directory.name, alarm], check=True)
